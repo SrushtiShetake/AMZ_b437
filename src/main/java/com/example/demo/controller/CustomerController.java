@@ -1,3 +1,4 @@
+
 package com.example.demo.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -5,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.model.Customer;
 import com.example.demo.service.CustomerService;
@@ -14,54 +16,121 @@ import jakarta.servlet.http.HttpSession;
 @Controller
 public class CustomerController {
 
-	@Autowired
-	CustomerService customerService;
-	
-	@PostMapping("/verify-login")
-	public String verifyLoginCred(String username, String password ,Model model ,HttpSession session) {
-		Customer customer=customerService.verifyLoginCred( username,  password);
-		if(customer!=null) {
-			session.setAttribute("cid", customer.getCid());
-			if(customer.getUsername().contentEquals("admin"))
-			{
-			session.setAttribute("role", "admin");
-			}
-			else {
-				session.setAttribute("role", "user");
-			}
-			model.addAttribute("msg", username+": login Successfull!!!");
-		return "home";
-	}
-		model.addAttribute("msg", username+": login Failed*******");
-		return "login";
-	}
-	
-	@PostMapping("/register-customer")
-	public String RegisterCustomer(String username, String password ,String name, String address , String email, String mobile,Model model ) {
-		Customer customer=customerService.RegisterCustomer( username,  password, name, email, mobile, address);
-		if(customer!=null) {
-			model.addAttribute("msg", username+": Registration Successfull!!!");
-		return "login";
-	}
-		model.addAttribute("msg", username+": Registration Failed*******");
-		return "register";
-	}
-	
-	
-	@GetMapping("/profile")
-	public String getProfile(HttpSession session, Model model) {
+    @Autowired
+    private CustomerService customerService;
 
-	    Integer cid = (Integer) session.getAttribute("cid");
+    // LOGIN
+    @PostMapping("/verify-login")
+    public String verifyLoginCred(
+            @RequestParam String username,
+            @RequestParam String password,
+            Model model,
+            HttpSession session) {
 
-	    if (cid == null) {
-	        return "login";
-	    }
+        Customer customer =
+                customerService.verifyLoginCred(
+                        username, password);
 
-	    Customer customer = customerService.getCustomerById(cid);
+        if (customer != null) {
 
-	    model.addAttribute("customer", customer);
+            session.setAttribute("cid", customer.getCid());
 
-	    return "profile";
-	}
-	
+            if ("admin".equals(customer.getUsername())) {
+                session.setAttribute("role", "admin");
+            } else {
+                session.setAttribute("role", "user");
+            }
+
+            return "redirect:/profile";
+        }
+
+        model.addAttribute("msg",
+                "Invalid username or password!");
+
+        return "login";
+    }
+
+    // REGISTER CUSTOMER
+    @PostMapping("/register-customer")
+    public String registerCustomer(
+
+            @RequestParam String username,
+            @RequestParam String password,
+            @RequestParam String confirmPassword,
+            @RequestParam String name,
+            @RequestParam String address,
+            @RequestParam String email,
+            @RequestParam String mobile,
+
+            Model model) {
+
+        // Confirm Password Validation
+        if (!password.equals(confirmPassword)) {
+
+            model.addAttribute("msg",
+                    "Password and Confirm Password do not match!");
+
+            return "register";
+        }
+
+        Customer customer =
+                customerService.registerCustomer(
+                        username,
+                        password,
+                        name,
+                        address,
+                        email,
+                        mobile);
+
+        if (customer != null) {
+
+            model.addAttribute("msg",
+                    "Registration successful! Please login.");
+
+            return "login";
+        }
+
+        model.addAttribute("msg",
+                "Registration failed!");
+
+        return "register";
+    }
+
+    // CUSTOMER PROFILE
+    @GetMapping("/profile")
+    public String getProfile(
+            HttpSession session,
+            Model model) {
+
+        Integer cid =
+                (Integer) session.getAttribute("cid");
+
+        if (cid == null) {
+            return "redirect:/login";
+        }
+
+        Customer customer =
+                customerService.getCustomerById(cid);
+
+        if (customer == null) {
+
+            session.invalidate();
+
+            return "redirect:/login";
+        }
+
+        model.addAttribute("customer", customer);
+
+        return "profile";
+    }
+
+    // LOGOUT
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+
+        session.invalidate();
+
+        return "redirect:/";
+    }
+
 }

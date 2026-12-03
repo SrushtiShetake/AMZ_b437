@@ -1,3 +1,4 @@
+
 package com.example.demo.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,31 +10,42 @@ import com.example.demo.repo.CustomerRepo;
 @Service
 public class CustomerService {
 
-	@Autowired
-	CustomerRepo customerRepo;
-	public Customer verifyLoginCred(String username, String password) {
-		
-		return customerRepo.findByUsernameAndPassword(username,password);
-	}
-	
-	public Customer RegisterCustomer(String name, String email,
-	        String mobile, String username, String address,
-	        String password) {
+    @Autowired
+    private CustomerRepo customerRepo;
 
-	    Customer customer = new Customer();
+    // Verify Login Credentials
+    public Customer verifyLoginCred(
+            String username, String password) {
 
-	    customer.setName(name);
-	    customer.setEmail(email);
-	    customer.setMobile(mobile);
-	    customer.setUsername(username);
-	    customer.setAddress(address);
-	    customer.setPassword(password);
+        return customerRepo.findByUsernameAndPassword(
+                username, password);
+    }
 
-	    return customerRepo.save(customer);
-	}
-	
-	
-	public Customer getCustomerById(int cid) {
-	    return customerRepo.findById(cid).orElse(null);
-	}
+    // Register Customer
+    public Customer registerCustomer(
+            String username,
+            String password,
+            String name,
+            String address,
+            String email,
+            String mobile) {
+
+        Customer customer = new Customer();
+
+        customer.setUsername(username);
+        customer.setPassword(password);
+        customer.setName(name);
+        customer.setAddress(address);
+        customer.setEmail(email);
+        customer.setMobile(mobile);
+
+        return customerRepo.save(customer);
+    }
+
+    // Get Customer By ID
+    public Customer getCustomerById(int cid) {
+
+        return customerRepo.findById(cid).orElse(null);
+    }
+
 }

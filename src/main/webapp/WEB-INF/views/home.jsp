@@ -35,9 +35,11 @@ href="${pageContext.request.contextPath}/style.css">
                 Fashion, Home & More!
             </h2>
 
-            <button class="shop-btn">
-                Shop Now →
-            </button>
+			<a href="${pageContext.request.contextPath}/products"
+			   class="shop-btn">
+			    Shop Now →
+			</a>
+			
 
         </div>
 

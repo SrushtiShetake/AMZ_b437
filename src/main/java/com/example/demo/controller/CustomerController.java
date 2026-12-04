@@ -41,7 +41,7 @@ public class CustomerController {
                 session.setAttribute("role", "user");
             }
 
-            return "redirect:/profile";
+            return "home";
         }
 
         model.addAttribute("msg",
@@ -106,7 +106,7 @@ public class CustomerController {
                 (Integer) session.getAttribute("cid");
 
         if (cid == null) {
-            return "redirect:/login";
+            return "login";
         }
 
         Customer customer =
@@ -116,7 +116,7 @@ public class CustomerController {
 
             session.invalidate();
 
-            return "redirect:/login";
+            return "login";
         }
 
         model.addAttribute("customer", customer);

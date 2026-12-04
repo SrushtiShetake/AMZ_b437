@@ -28,21 +28,25 @@
 
     <!-- Search Box -->
 
-    <div class="search-box">
+	<form action="${pageContext.request.contextPath}/products"
+	      method="get"
+	      class="search-box">
 
-        <select>
-            <option>All</option>
-            <option>Electronics</option>
-            <option>Fashion</option>
-            <option>Home</option>
-        </select>
+	    <select name="category">
+	        <option value="">All</option>
+	        <option value="Mobiles">Mobiles</option>
+	        <option value="Laptops">Laptops</option>
+	        <option value="Footwear">Footwear</option>
+	        <option value="Accessories">Accessories</option>
+	    </select>
 
-        <input type="text"
-               placeholder="Search for products, brands and more...">
+	    <input type="text"
+	           name="keyword"
+	           placeholder="Search for products, brands and more...">
 
-        <button class="search-btn">🔍</button>
+	    <button type="submit" class="search-btn">🔍</button>
 
-    </div>
+	</form>
 
     <!-- Header Links -->
 
@@ -60,38 +64,16 @@
             👤 Profile
         </a>
 
-        <a href="${pageContext.request.contextPath}/products">
-            🛒 Products
-        </a>
+		<a href="${pageContext.request.contextPath}/cart">
+		    🛒 Cart
+		</a>
 
     </div>
 
 </header>
 
 
-<!-- NAVIGATION BAR -->
 
-<nav class="navbar">
-
-    <a href="${pageContext.request.contextPath}/">Home</a>
-
-    <a href="${pageContext.request.contextPath}/products">
-        All Products
-    </a>
-
-    <a href="${pageContext.request.contextPath}/products">
-        Electronics
-    </a>
-
-    <a href="${pageContext.request.contextPath}/products">
-        Fashion
-    </a>
-
-    <a href="${pageContext.request.contextPath}/products">
-        Home & Kitchen
-    </a>
-
-</nav>
 
 
 <!-- HERO SECTION -->
@@ -128,40 +110,68 @@
 
 <!-- CATEGORY SECTION -->
 
+<!-- CATEGORY SECTION -->
+
 <section class="category-section">
 
     <h2>Shop By Category</h2>
 
     <div class="category-container">
 
-        <a href="${pageContext.request.contextPath}/products"
+        <!-- Mobiles -->
+
+        <a href="${pageContext.request.contextPath}/products?category=Mobiles"
            class="category-card">
-            <span>📱</span>
+
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300"
+                 alt="Mobiles">
+
             <h3>Mobiles</h3>
+
         </a>
 
-        <a href="${pageContext.request.contextPath}/products"
+
+        <!-- Laptops -->
+
+        <a href="${pageContext.request.contextPath}/products?category=Laptops"
            class="category-card">
-            <span>💻</span>
+
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300"
+                 alt="Laptops">
+
             <h3>Laptops</h3>
+
         </a>
 
-        <a href="${pageContext.request.contextPath}/products"
+
+        <!-- Footwear -->
+
+        <a href="${pageContext.request.contextPath}/products?category=Footwear"
            class="category-card">
-            <span>👟</span>
+
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300"
+                 alt="Footwear">
+
             <h3>Footwear</h3>
+
         </a>
 
-        <a href="${pageContext.request.contextPath}/products"
+
+        <!-- Accessories -->
+
+        <a href="${pageContext.request.contextPath}/products?category=Accessories"
            class="category-card">
-            <span>⌚</span>
+
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300"
+                 alt="Accessories">
+
             <h3>Accessories</h3>
+
         </a>
 
     </div>
 
 </section>
-
 
 <!-- FEATURED SECTION -->
 

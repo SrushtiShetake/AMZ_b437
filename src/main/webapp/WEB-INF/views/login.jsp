@@ -84,7 +84,7 @@
             </p>
 
             <a class="back-home"
-               href="${pageContext.request.contextPath}/">
+               href="${pageContext.request.contextPath}/home">
 
                 Back to Home
 

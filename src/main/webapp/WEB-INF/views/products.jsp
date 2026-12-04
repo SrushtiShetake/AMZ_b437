@@ -1,91 +1,158 @@
 
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-
+<%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
 <html>
+
 <head>
+    <title>All Products</title>
 
-<meta charset="UTF-8">
-
-<title>AMZ - Products</title>
-
-<link rel="stylesheet"
-      href="${pageContext.request.contextPath}/style.css">
-
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/style.css">
 </head>
 
 <body>
 
-    <!-- Header -->
-    <%@ include file="header.jsp" %>
+    <jsp:include page="header.jsp"/>
 
-    <!-- Heading -->
-    <section class="heading">
-
-        <h1>Our Products</h1>
-
-        <p>Explore our latest collection</p>
-
-    </section>
-
-    <!-- Product Container -->
-    <div class="product-container">
+    <!-- Category Heading -->
+    <div class="products-heading">
 
         <c:choose>
 
-            <c:when test="${not empty products}">
-
-                <c:forEach var="p" items="${products}">
-
-                    <div class="product-card">
-
-                        <div class="image-box">
-
-                            <img src="${p.imagePath}"
-                                 alt="${p.productName}"
-                                 onerror="this.src='https://placehold.co/300x200?text=Product+Image'">
-
-                        </div>
-
-                        <div class="product-info">
-
-                            <h3>${p.productName}</h3>
-
-                            <p class="category">
-                                ${p.category}
-                            </p>
-
-                            <h2 class="price">
-                                ₹ ${p.price}
-                            </h2>
-
-                            <button type="button">
-                                Buy Now
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </c:forEach>
-
+            <c:when test="${not empty selectedCategory}">
+                <h2>${selectedCategory} Products</h2>
             </c:when>
 
             <c:otherwise>
-
-                <h2>No Products Available!</h2>
-
+                <h2>Explore All Products</h2>
             </c:otherwise>
 
         </c:choose>
 
     </div>
 
-    <!-- Footer -->
-    <%@ include file="footer.jsp" %>
+
+    <!-- Search and Category Filter -->
+    <form action="${pageContext.request.contextPath}/products"
+          method="get"
+          class="product-filter">
+
+        <input type="text"
+               name="keyword"
+               placeholder="Search products..."
+               value="${keyword}">
+
+        <select name="category">
+
+            <option value="">All Categories</option>
+
+            <option value="Mobiles"
+                ${selectedCategory == 'Mobiles' ? 'selected' : ''}>
+                Mobiles
+            </option>
+
+            <option value="Laptops"
+                ${selectedCategory == 'Laptops' ? 'selected' : ''}>
+                Laptops
+            </option>
+
+            <option value="Footwear"
+                ${selectedCategory == 'Footwear' ? 'selected' : ''}>
+                Footwear
+            </option>
+
+            <option value="Accessories"
+                ${selectedCategory == 'Accessories' ? 'selected' : ''}>
+                Accessories
+            </option>
+
+        </select>
+
+        <button type="submit">Search</button>
+
+    </form>
+
+
+    <!-- Product Display -->
+    <div class="products-grid">
+
+        <c:forEach var="p" items="${products}">
+
+            <div class="product-card">
+
+                <!-- Product Image -->
+                <div class="product-image-box">
+
+                    <img src="${pageContext.request.contextPath}${p.imagePath}"
+                         alt="${p.productName}"
+                         class="product-img">
+
+                </div>
+
+
+                <!-- Product Information -->
+                <div class="product-info">
+
+                    <h3>${p.productName}</h3>
+
+                    <p>Category: ${p.category}</p>
+
+                    <h4>₹${p.price}</h4>
+
+
+                    <!-- Product Buttons -->
+                    <div class="product-actions">
+
+                        <a href="${pageContext.request.contextPath}/product/${p.pid}"
+                           class="view-btn">
+                            View Details
+                        </a>
+
+                        <form action="${pageContext.request.contextPath}/cart/add"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="pid"
+                                   value="${p.pid}">
+
+                            <button type="submit" class="cart-btn">
+                                Add to Cart
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </c:forEach>
+
+
+        <!-- No Products Found -->
+        <c:if test="${empty products}">
+
+            <div class="no-products">
+
+                <h3>No products found!</h3>
+
+                <p>Try another product name or category.</p>
+
+                <a href="${pageContext.request.contextPath}/products">
+                    View All Products
+                </a>
+
+            </div>
+
+        </c:if>
+
+    </div>
+
+
+    <jsp:include page="footer.jsp"/>
 
 </body>
 </html>
